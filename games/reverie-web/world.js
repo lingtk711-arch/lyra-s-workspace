@@ -23,11 +23,13 @@ let d=Math.min(devicePixelRatio,2);canvas.width=innerWidth*d;canvas.height=inner
 function render(){
 let h=half(),v=h*innerHeight/innerWidth,X=Math.PI/2-Math.atan(h),Y=Math.PI/4-Math.atan(v);yaw=clamp(yaw,-X,X);pitch=clamp(pitch,-Y,Y);
 if(ready&&sceneImage){gl.uniform4f(gl.getUniformLocation(program,'cam'),yaw,pitch,h,v);gl.drawArrays(gl.TRIANGLES,0,3)}
-else canvas.style.backgroundPosition=(50+yaw/X*50)+'% '+(50-pitch/Y*50)+'%';
+let bw=Math.max(innerWidth,innerHeight*2)*zoom,bh=bw/2,bx=(innerWidth-bw)*(.5+yaw/X*.5),by=(innerHeight-bh)*(.5-pitch/Y*.5);
+if(!ready){canvas.style.backgroundSize=bw+'px '+bh+'px';canvas.style.backgroundPosition=bx+'px '+by+'px'}
 for(let b of $('pins').children){
 let a=(+b.dataset.u-.5)*Math.PI-yaw,e=(.5-b.dataset.v)*Math.PI/2-pitch;
 let x=Math.tan(a)/h,y=Math.tan(e)/(Math.cos(a)*v);
-b.hidden=Math.abs(a)>1.55||Math.abs(x)>.94||Math.abs(y)>.88;
+if(!ready){x=2*(bx+b.dataset.u*bw)/innerWidth-1;y=1-2*(by+b.dataset.v*bh)/innerHeight}
+b.hidden=(ready&&Math.abs(a)>1.55)||Math.abs(x)>.94||Math.abs(y)>.88;
 b.style.left=(50+50*x)+'%';b.style.top=(50-50*y)+'%'}
 }
 async function panorama(src){
