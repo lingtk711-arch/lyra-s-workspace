@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>愿境 · Reverie</title>
+<link rel="stylesheet" href="style.css">
+<canvas id="world"></canvas><div class="veil"></div>
+<header><em>Reverie</em><button id="shelf">我的世界</button></header>
+<main id="start">
+<small>01　 /　 YOUR NEXT LIFE</small>
+<h1>如果，已经实现了呢？</h1>
+<nav id="tabs"></nav>
+<textarea aria-label="描述你想要的世界" id="wish" maxlength="900" rows="3"></textarea>
+<div class="row"><button class="light" id="generate">生成我的世界　↗</button><button id="demo">免费试玩 · 海边的家</button></div>
+<p>自由生成使用 Puter 账号额度，需登录。试玩无需登录。</p>
+</main>
+<footer id="play" hidden><div id="progress"></div><div id="task" aria-live="polite"></div><div class="row"><button id="exit">← 返回</button><button id="focus">寻找线索</button><button id="step">前往客厅</button><button id="keep">收藏</button></div></footer>
+<div id="pins"></div>
+<dialog id="panel"><button id="close">关闭 ×</button><h2 id="subject"></h2><div id="body"></div></dialog>
+<script src="villa.js"></script><script src="room.js"></script><script src="world.js"></script><script src="game.js"></script></html>
